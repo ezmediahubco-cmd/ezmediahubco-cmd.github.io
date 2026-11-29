@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Block Battalion: Block Puzzle — EZ Media Hub</title>
+  <meta name="description" content="Classic military block puzzle game for Android by EZ Media Hub. Clear lines, complete army missions, and build explosive combos." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #182028;
+      --surface-2: #1f2a35;
+      --accent: #e6a82e;
+      --accent-hover: #f5bc42;
+      --olive: #4c6b43;
+      --text: #f3f5f7;
+      --muted: #a4b1be;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b2836 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 56px 0 44px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(76, 107, 67, 0.3);
+      border: 1px solid rgba(124, 173, 110, 0.4);
+      color: #b7dfa9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #11161c;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(230, 168, 46, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 14px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #283645;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+    section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    section h3 {
+      font-size: 1.02rem;
+      margin: 18px 0 6px;
+      color: var(--accent);
+    }
+    section p, section li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">EZ Media Hub</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#support">Support</a>
+        <a href="#privacy">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero" id="about">
+        <div class="badge">Available on Android</div>
+        <h1>Block Battalion: Block Puzzle</h1>
+        <p class="subtitle">Classic military block puzzle game for Android by EZ Media Hub. Place tactical blocks, clear lines, trigger explosive combos, and rise through the ranks.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.wondernomore.blockbattalion" target="_blank" rel="noopener noreferrer">
+            Download on Google Play
+          </a>
+          <a class="btn-secondary" href="#privacy">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Tactical Block Clearing</h3>
+          <p>Drop classic block shapes onto the 8&times;8 grid to clear full rows and columns with crisp, responsive touch controls.</p>
+        </div>
+        <div class="card">
+          <h3>Combos &amp; Army Missions</h3>
+          <p>Chain consecutive line clears, complete battalion objectives, and unlock higher military ranks as your score climbs.</p>
+        </div>
+        <div class="card">
+          <h3>Play Anywhere</h3>
+          <p>No account or login required. Your high scores, missions, and progress stay saved directly on your device.</p>
+        </div>
+      </div>
+
+      <section id="support">
+        <h2>Support &amp; Contact</h2>
+        <p>Have feedback, a bug report, or a question about <strong>Block Battalion: Block Puzzle</strong>? Reach the developer directly by email:</p>
+        <p><strong>Email:</strong> <a href="mailto:ezmediahubco@gmail.com">ezmediahubco@gmail.com</a></p>
+        <p><strong>Developer:</strong> EZ Media Hub</p>
+        <p><strong>Google Play Package:</strong> <code>com.wondernomore.blockbattalion</code></p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy Policy</h2>
+        <p><strong>Effective Date:</strong> November 2026</p>
+        <p>EZ Media Hub built <strong>Block Battalion: Block Puzzle</strong> (<code>com.wondernomore.blockbattalion</code>) as a free ad-supported mobile game for Android. This Privacy Policy explains how information is handled when you play the app.</p>
+
+        <h3>1. No User Accounts or External Personal Data Storage</h3>
+        <p>Block Battalion does not require registration, accounts, or logins. We do not collect, store, or maintain personal data on our own external servers. Your game progress, high scores, mission state, and settings are stored locally on your device.</p>
+
+        <h3>2. Advertising (Google AdMob) &amp; Consent (Google UMP)</h3>
+        <p>Block Battalion uses <strong>Google AdMob</strong> to display ads (such as interstitial and rewarded video ads) so the game remains free to play. Google and its advertising partners may collect device identifiers (such as the Android Advertising ID), IP address, diagnostics, and ad interaction data in order to serve, measure, and prevent fraud in ads.</p>
+        <p>Where required by law (including the EEA, UK, and applicable US state privacy laws), the app uses Google&rsquo;s <strong>User Messaging Platform (UMP)</strong> to present a consent prompt so you can manage your personalized or non-personalized ad preferences. You can also reset or limit ad tracking at any time in your Android device settings.</p>
+        <p>For details on how Google handles data in advertising, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Privacy &amp; Terms</a>.</p>
+
+        <h3>3. Children&rsquo;s Privacy</h3>
+        <p>Block Battalion is intended for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+
+        <h3>4. Data Deletion &amp; Contact</h3>
+        <p>Because game progress is stored locally on your device, uninstalling the app removes local game data. If you have any privacy questions or requests, contact EZ Media Hub at <a href="mailto:ezmediahubco@gmail.com">ezmediahubco@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 EZ Media Hub &middot; Block Battalion: Block Puzzle
+    </footer>
+  </div>
+</body>
+</html>
